@@ -1,0 +1,25 @@
+services:
+  guttrack-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./wait-for-it.sh:/wait-for-it.sh
+    depends_on:
+      - guttrack-db
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@guttrack-db:5432/guttrack_db
+
+  guttrack-db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: guttrack_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
